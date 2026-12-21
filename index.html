@@ -104,7 +104,9 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 function half(){return tr.scrollWidth/2}
 function wrap(){var h=half();if(!h)return;if(sh.scrollLeft>=h)sh.scrollLeft-=h;else if(sh.scrollLeft<=0)sh.scrollLeft+=h}
 function hold(ms){paused=true;clearTimeout(resumeT);resumeT=setTimeout(function(){pos=sh.scrollLeft;paused=false},ms||2500)}
-function tick(){if(!paused&&!down&&!reduce){pos+=speed;var h=half();if(h&&pos>=h)pos-=h;sh.scrollLeft=pos}requestAnimationFrame(tick)}
+var visible=false,started=false;
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible&&!started){started=true;sh.scrollLeft=1;pos=1}},{threshold:.4}).observe(sh)}else{visible=true}
+function tick(){if(!paused&&!down&&!reduce&&visible){pos+=speed;var h=half();if(h&&pos>=h)pos-=h;sh.scrollLeft=pos}requestAnimationFrame(tick)}
 sh.addEventListener('mouseenter',function(){paused=true;clearTimeout(resumeT)});
 sh.addEventListener('mouseleave',function(){if(!down){pos=sh.scrollLeft;hold(600)}});
 sh.addEventListener('touchstart',function(){hold(3000)},{passive:true});
