@@ -41,15 +41,15 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 .make-card[data-menu]{box-shadow:0 0 14px var(--c)}
 .make-card[data-menu]:active{transform:scale(.96);box-shadow:0 0 26px var(--c)}
 .make-card[data-menu]:hover,.make-card[data-menu]:focus-visible{box-shadow:0 0 22px var(--c)}
-.drink-sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:82vh;padding:0 20px 24px;border:0;border-top:3px solid var(--c);border-radius:24px 24px 0 0;background:#121017;color:#f6f3fa;overflow-y:auto;overscroll-behavior:contain}
+.drink-sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:82vh;padding:0 20px 24px;border:0;border-top:3px solid var(--c);border-radius:24px 24px 0 0;background:#fff;color:#1b1820;overflow-y:auto;overscroll-behavior:contain}
 .drink-sheet[open]{animation:sheet-up .3s ease}
 .drink-sheet::backdrop{background:rgba(0,0,0,.7)}
 @keyframes sheet-up{from{transform:translateY(100%)}}
-.drink-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px;background:#121017}
-.drink-head h3{margin:0;color:var(--c);font-size:1.4rem}
-.drink-head button{width:40px;height:40px;border:1px solid var(--c);border-radius:50%;background:none;color:#f6f3fa;font-size:22px;cursor:pointer}
+.drink-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px;background:#fff}
+.drink-head h3{margin:0;color:color-mix(in srgb,var(--c) 55%,#000);font-size:1.4rem}
+.drink-head button{width:40px;height:40px;border:1px solid var(--c);border-radius:50%;background:none;color:#1b1820;font-size:22px;cursor:pointer}
 .drink-sheet ol{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
-.drink-sheet li{padding:12px;border:1px solid #2a2633;border-left:3px solid var(--c);border-radius:10px;font-size:.95rem}
+.drink-sheet li{padding:12px;border:1px solid #e6e3ea;background:#faf9fb;border-left:3px solid var(--c);border-radius:10px;font-size:.95rem}
 @media(prefers-reduced-motion:reduce){.drink-sheet[open]{animation:none}.make-card{transition:none}}
 </style>
 </head>
