@@ -51,6 +51,7 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 .drink-sheet ol{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
 .drink-sheet li{padding:12px;border:1px solid #e6e3ea;background:#faf9fb;border-left:3px solid var(--c);border-radius:10px;font-size:.95rem}
 @media(prefers-reduced-motion:reduce){.drink-sheet[open]{animation:none}.make-card{transition:none}}
+.make-item{display:flex;flex-direction:column;align-items:center;gap:14px}.make-item .make-card{width:100%}.make-btn{color:#fff;font-family:inherit;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -71,10 +72,10 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 <article class="timeline-item"><span class="timeline-dot"></span><div class="timeline-card"><div class="timeline-top"><div><h3>Sales Representative</h3><div class="company">PHILIP LIGHTING COMPANY · Electric Light Items · Bangladesh</div></div><span class="date">February 2020 – January 2021</span></div></div></article>
 </div></div></section>
 <section class="section" id="make"><div class="container"><div class="section-head"><div class="eyebrow about-title">What I Can Make</div><h2>Coffee, Cold Drinks &amp; More</h2></div><div class="make-grid">
-<div class="make-card" data-menu="hot" role="button" tabindex="0" aria-label="Open Hot Coffee menu"><img src="drinks/Hot.jpg" alt="Hot — Hot Coffee and Tea" loading="lazy" onerror="this.remove()"></div>
-<div class="make-card" data-menu="cold" role="button" tabindex="0" aria-label="Open Cold Coffee menu"><img src="drinks/Cold.jpg" alt="Cold — Iced Coffee and Frappuccino" loading="lazy" onerror="this.remove()"></div>
-<div class="make-card" data-menu="mojito" role="button" tabindex="0" aria-label="Open Mojito menu"><img src="drinks/Mojito.jpg" alt="Mojito — Refreshing Mojito Drinks" loading="lazy" onerror="this.remove()"></div>
-<div class="make-card" data-menu="others" role="button" tabindex="0" aria-label="Open Other Coffees menu"><img src="drinks/Others.jpg" alt="Others — Chocolate, Special Drinks and More" loading="lazy" onerror="this.remove()"></div>
+<div class="make-item"><div class="make-card" data-menu="hot" role="button" tabindex="0" aria-label="Open Hot Coffee menu"><img src="drinks/Hot.jpg" alt="Hot — Hot Coffee and Tea" loading="lazy" onerror="this.remove()"></div><button type="button" class="btn primary make-btn" data-open="hot">Explore <i class="fa-solid fa-arrow-right"></i></button></div>
+<div class="make-item"><div class="make-card" data-menu="cold" role="button" tabindex="0" aria-label="Open Cold Coffee menu"><img src="drinks/Cold.jpg" alt="Cold — Iced Coffee and Frappuccino" loading="lazy" onerror="this.remove()"></div><button type="button" class="btn primary make-btn" data-open="cold">Explore <i class="fa-solid fa-arrow-right"></i></button></div>
+<div class="make-item"><div class="make-card" data-menu="mojito" role="button" tabindex="0" aria-label="Open Mojito menu"><img src="drinks/Mojito.jpg" alt="Mojito — Refreshing Mojito Drinks" loading="lazy" onerror="this.remove()"></div><button type="button" class="btn primary make-btn" data-open="mojito">Explore <i class="fa-solid fa-arrow-right"></i></button></div>
+<div class="make-item"><div class="make-card" data-menu="others" role="button" tabindex="0" aria-label="Open Other Coffees menu"><img src="drinks/Others.jpg" alt="Others — Chocolate, Special Drinks and More" loading="lazy" onerror="this.remove()"></div><button type="button" class="btn primary make-btn" data-open="others">Explore <i class="fa-solid fa-arrow-right"></i></button></div>
 </div></div></section>
 <section class="section" id="gallery"><div class="container"><div class="section-head"><div class="eyebrow about-title">Work Gallery</div><h2>Moments from my work</h2><p>A collection of photos from my workplace and barista journey.</p></div><div class="gallery-wrap"><button class="gal-btn gal-prev" id="galPrev" aria-label="Previous photos"><i class="fa-solid fa-chevron-left"></i></button><button class="gal-btn gal-next" id="galNext" aria-label="Next photos"><i class="fa-solid fa-chevron-right"></i></button><div class="gallery-shell" id="galleryShell"><div class="gallery-track" id="galleryTrack">
 <div class="gallery-item"><img src="images/pic-01.jpg" alt="Work gallery photo 1" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;gallery-placeholder&quot;><div><i class=&quot;fa-solid fa-camera&quot;></i><br>pic-01.jpg</div></div>'"></div>
@@ -158,6 +159,7 @@ others:['Other Coffees','#eaa79c',['Black Coffee','Arabic Coffee','French Coffee
 var d=document.getElementById('drinkSheet');
 function open(k){var x=m[k];d.style.setProperty('--c',x[1]);d.querySelector('h3').textContent=x[0];d.querySelector('ol').innerHTML=x[2].map(function(n){return '<li>'+n+'</li>'}).join('');d.showModal();d.scrollTop=0}
 document.querySelectorAll('[data-menu]').forEach(function(c){c.addEventListener('click',function(){open(c.dataset.menu)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c.dataset.menu)}})});
+document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.open)})});
 d.querySelector('button').addEventListener('click',function(){d.close()});
 d.addEventListener('click',function(e){if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
 })();
