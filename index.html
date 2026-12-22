@@ -38,8 +38,9 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 @media(max-width:560px){.make-grid{gap:7px;margin:0 -9px}.make-card{aspect-ratio:6/5;border-radius:12px}}
 .make-card{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s,box-shadow .2s}
 .make-card[data-menu=hot]{--c:#f0a04b}.make-card[data-menu=cold]{--c:#4cc3f5}.make-card[data-menu=mojito]{--c:#8fce2e}.make-card[data-menu=others]{--c:#eaa79c}
-.make-card:active{transform:scale(.96);box-shadow:0 0 24px var(--c)}
-.make-card:hover,.make-card:focus-visible{box-shadow:0 0 18px var(--c)}
+.make-card[data-menu]{box-shadow:0 0 14px var(--c)}
+.make-card[data-menu]:active{transform:scale(.96);box-shadow:0 0 26px var(--c)}
+.make-card[data-menu]:hover,.make-card[data-menu]:focus-visible{box-shadow:0 0 22px var(--c)}
 .drink-sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:82vh;padding:0 20px 24px;border:0;border-top:3px solid var(--c);border-radius:24px 24px 0 0;background:#121017;color:#f6f3fa;overflow-y:auto;overscroll-behavior:contain}
 .drink-sheet[open]{animation:sheet-up .3s ease}
 .drink-sheet::backdrop{background:rgba(0,0,0,.7)}
