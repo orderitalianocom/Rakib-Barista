@@ -36,6 +36,20 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 .make-card{display:block;aspect-ratio:4/3;background:#0a090c;overflow:hidden;border-radius:18px}
 .make-card img{width:100%;height:100%;object-fit:cover}
 @media(max-width:560px){.make-grid{gap:7px;margin:0 -9px}.make-card{aspect-ratio:6/5;border-radius:12px}}
+.make-card{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s,box-shadow .2s}
+.make-card[data-menu=hot]{--c:#f0a04b}.make-card[data-menu=cold]{--c:#4cc3f5}.make-card[data-menu=mojito]{--c:#8fce2e}.make-card[data-menu=others]{--c:#eaa79c}
+.make-card:active{transform:scale(.96);box-shadow:0 0 24px var(--c)}
+.make-card:hover,.make-card:focus-visible{box-shadow:0 0 18px var(--c)}
+.drink-sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:82vh;padding:0 20px 24px;border:0;border-top:3px solid var(--c);border-radius:24px 24px 0 0;background:#121017;color:#f6f3fa;overflow-y:auto;overscroll-behavior:contain}
+.drink-sheet[open]{animation:sheet-up .3s ease}
+.drink-sheet::backdrop{background:rgba(0,0,0,.7)}
+@keyframes sheet-up{from{transform:translateY(100%)}}
+.drink-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px;background:#121017}
+.drink-head h3{margin:0;color:var(--c);font-size:1.4rem}
+.drink-head button{width:40px;height:40px;border:1px solid var(--c);border-radius:50%;background:none;color:#f6f3fa;font-size:22px;cursor:pointer}
+.drink-sheet ol{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
+.drink-sheet li{padding:12px;border:1px solid #2a2633;border-left:3px solid var(--c);border-radius:10px;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){.drink-sheet[open]{animation:none}.make-card{transition:none}}
 </style>
 </head>
 <body>
@@ -56,10 +70,10 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 <article class="timeline-item"><span class="timeline-dot"></span><div class="timeline-card"><div class="timeline-top"><div><h3>Sales Representative</h3><div class="company">PHILIP LIGHTING COMPANY · Electric Light Items · Bangladesh</div></div><span class="date">February 2020 – January 2021</span></div></div></article>
 </div></div></section>
 <section class="section" id="make"><div class="container"><div class="section-head"><div class="eyebrow about-title">What I Can Make</div><h2>Coffee, Cold Drinks &amp; More</h2></div><div class="make-grid">
-<div class="make-card"><img src="drinks/Hot.jpg" alt="Hot — Hot Coffee and Tea" loading="lazy" onerror="this.remove()"></div>
-<div class="make-card"><img src="drinks/Cold.jpg" alt="Cold — Iced Coffee and Frappuccino" loading="lazy" onerror="this.remove()"></div>
-<div class="make-card"><img src="drinks/Mojito.jpg" alt="Mojito — Refreshing Mojito Drinks" loading="lazy" onerror="this.remove()"></div>
-<div class="make-card"><img src="drinks/Others.jpg" alt="Others — Chocolate, Special Drinks and More" loading="lazy" onerror="this.remove()"></div>
+<div class="make-card" data-menu="hot" role="button" tabindex="0" aria-label="Open Hot Coffee menu"><img src="drinks/Hot.jpg" alt="Hot — Hot Coffee and Tea" loading="lazy" onerror="this.remove()"></div>
+<div class="make-card" data-menu="cold" role="button" tabindex="0" aria-label="Open Cold Coffee menu"><img src="drinks/Cold.jpg" alt="Cold — Iced Coffee and Frappuccino" loading="lazy" onerror="this.remove()"></div>
+<div class="make-card" data-menu="mojito" role="button" tabindex="0" aria-label="Open Mojito menu"><img src="drinks/Mojito.jpg" alt="Mojito — Refreshing Mojito Drinks" loading="lazy" onerror="this.remove()"></div>
+<div class="make-card" data-menu="others" role="button" tabindex="0" aria-label="Open Other Coffees menu"><img src="drinks/Others.jpg" alt="Others — Chocolate, Special Drinks and More" loading="lazy" onerror="this.remove()"></div>
 </div></div></section>
 <section class="section" id="gallery"><div class="container"><div class="section-head"><div class="eyebrow about-title">Work Gallery</div><h2>Moments from my work</h2><p>A collection of photos from my workplace and barista journey.</p></div><div class="gallery-wrap"><button class="gal-btn gal-prev" id="galPrev" aria-label="Previous photos"><i class="fa-solid fa-chevron-left"></i></button><button class="gal-btn gal-next" id="galNext" aria-label="Next photos"><i class="fa-solid fa-chevron-right"></i></button><div class="gallery-shell" id="galleryShell"><div class="gallery-track" id="galleryTrack">
 <div class="gallery-item"><img src="images/pic-01.jpg" alt="Work gallery photo 1" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;gallery-placeholder&quot;><div><i class=&quot;fa-solid fa-camera&quot;></i><br>pic-01.jpg</div></div>'"></div>
@@ -132,4 +146,19 @@ document.getElementById('galPrev').addEventListener('click',function(){step(-1)}
 document.getElementById('galNext').addEventListener('click',function(){step(1)});
 window.addEventListener('load',function(){sh.scrollLeft=1;pos=1});
 requestAnimationFrame(tick)})();</script>
+<dialog class="drink-sheet" id="drinkSheet" aria-labelledby="drinkTitle"><div class="drink-head"><h3 id="drinkTitle"></h3><button type="button" aria-label="Close">&times;</button></div><ol></ol></dialog>
+<script>
+(function(){
+var m={
+hot:['Hot Coffee','#f0a04b',['V60','Espresso','Espresso Macchiato','Coffee Latte','Cappuccino','Spanish Latte','Flat White','Cortado','Americano','Americano Long Coffee','Mocha','White Mocha','Hot Chocolate','Red Eye','Black Eye']],
+cold:['Cold Coffee','#4cc3f5',['Ice V60','Ice Latte','Ice Spanish Latte','Ice Americano','Ice Shaker White Mocha','Ice White Mocha','Chocolate Frapista','Caramel Frapista','Mocha Frapista']],
+mojito:['Mojito','#8fce2e',['Classic Mojito','Strawberry Mojito','Blackberry Mojito','Blueberry Mojito','Roseberry Mojito','Passion Mojito']],
+others:['Other Coffees','#eaa79c',['Black Coffee','Arabic Coffee','French Coffee','Turkish Coffee']]};
+var d=document.getElementById('drinkSheet');
+function open(k){var x=m[k];d.style.setProperty('--c',x[1]);d.querySelector('h3').textContent=x[0];d.querySelector('ol').innerHTML=x[2].map(function(n){return '<li>'+n+'</li>'}).join('');d.showModal();d.scrollTop=0}
+document.querySelectorAll('[data-menu]').forEach(function(c){c.addEventListener('click',function(){open(c.dataset.menu)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c.dataset.menu)}})});
+d.querySelector('button').addEventListener('click',function(){d.close()});
+d.addEventListener('click',function(e){if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
+})();
+</script>
 </body></html>
