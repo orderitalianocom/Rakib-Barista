@@ -51,6 +51,9 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 .drink-sheet ol{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
 .drink-sheet li{padding:12px;border:1px solid #e6e3ea;background:#faf9fb;border-left:3px solid var(--c);border-radius:10px;font-size:.95rem}
 @media(prefers-reduced-motion:reduce){.drink-sheet[open]{animation:none}.make-card{transition:none}}
+.make-card{position:relative;container-type:inline-size}
+.make-explore{position:absolute;left:8.5%;top:68%;width:25%;height:14%;display:flex;align-items:center;justify-content:center;border-radius:99px;background:linear-gradient(100deg,#5935f5,#804cff);color:#fff;font-weight:700;font-size:5cqw;white-space:nowrap}
+@media(max-width:560px){.make-explore{left:3%;width:33%;font-size:5.6cqw}}
 </style>
 </head>
 <body>
@@ -71,10 +74,10 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 <article class="timeline-item"><span class="timeline-dot"></span><div class="timeline-card"><div class="timeline-top"><div><h3>Sales Representative</h3><div class="company">PHILIP LIGHTING COMPANY · Electric Light Items · Bangladesh</div></div><span class="date">February 2020 – January 2021</span></div></div></article>
 </div></div></section>
 <section class="section" id="make"><div class="container"><div class="section-head"><div class="eyebrow about-title">What I Can Make</div><h2>Coffee, Cold Drinks &amp; More</h2></div><div class="make-grid">
-<div class="make-card" data-menu="hot" role="button" tabindex="0" aria-label="Open Hot Coffee menu"><img src="drinks/Hot.jpg" alt="Hot — Hot Coffee and Tea" loading="lazy" onerror="this.remove()"></div>
-<div class="make-card" data-menu="cold" role="button" tabindex="0" aria-label="Open Cold Coffee menu"><img src="drinks/Cold.jpg" alt="Cold — Iced Coffee and Frappuccino" loading="lazy" onerror="this.remove()"></div>
-<div class="make-card" data-menu="mojito" role="button" tabindex="0" aria-label="Open Mojito menu"><img src="drinks/Mojito.jpg" alt="Mojito — Refreshing Mojito Drinks" loading="lazy" onerror="this.remove()"></div>
-<div class="make-card" data-menu="others" role="button" tabindex="0" aria-label="Open Other Coffees menu"><img src="drinks/Others.jpg" alt="Others — Chocolate, Special Drinks and More" loading="lazy" onerror="this.remove()"></div>
+<div class="make-card" data-menu="hot" role="button" tabindex="0" aria-label="Open Hot Coffee menu"><img src="drinks/Hot.jpg" alt="Hot — Hot Coffee and Tea" loading="lazy" onerror="this.remove()"><span class="make-explore" aria-hidden="true">Explore &rarr;</span></div>
+<div class="make-card" data-menu="cold" role="button" tabindex="0" aria-label="Open Cold Coffee menu"><img src="drinks/Cold.jpg" alt="Cold — Iced Coffee and Frappuccino" loading="lazy" onerror="this.remove()"><span class="make-explore" aria-hidden="true">Explore &rarr;</span></div>
+<div class="make-card" data-menu="mojito" role="button" tabindex="0" aria-label="Open Mojito menu"><img src="drinks/Mojito.jpg" alt="Mojito — Refreshing Mojito Drinks" loading="lazy" onerror="this.remove()"><span class="make-explore" aria-hidden="true">Explore &rarr;</span></div>
+<div class="make-card" data-menu="others" role="button" tabindex="0" aria-label="Open Other Coffees menu"><img src="drinks/Others.jpg" alt="Others — Chocolate, Special Drinks and More" loading="lazy" onerror="this.remove()"><span class="make-explore" aria-hidden="true">Explore &rarr;</span></div>
 </div></div></section>
 <section class="section" id="gallery"><div class="container"><div class="section-head"><div class="eyebrow about-title">Work Gallery</div><h2>Moments from my work</h2><p>A collection of photos from my workplace and barista journey.</p></div><div class="gallery-wrap"><button class="gal-btn gal-prev" id="galPrev" aria-label="Previous photos"><i class="fa-solid fa-chevron-left"></i></button><button class="gal-btn gal-next" id="galNext" aria-label="Next photos"><i class="fa-solid fa-chevron-right"></i></button><div class="gallery-shell" id="galleryShell"><div class="gallery-track" id="galleryTrack">
 <div class="gallery-item"><img src="images/pic-01.jpg" alt="Work gallery photo 1" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;gallery-placeholder&quot;><div><i class=&quot;fa-solid fa-camera&quot;></i><br>pic-01.jpg</div></div>'"></div>
